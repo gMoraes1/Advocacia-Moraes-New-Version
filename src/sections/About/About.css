@@ -1,7 +1,7 @@
 .about-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(300px, 0.9fr);
-  gap: clamp(28px, 5vw, 64px);
+  gap: clamp(32px, 6vw, 80px);
   align-items: start;
 }
 
@@ -11,33 +11,27 @@
 
 .about-text {
   display: grid;
-  gap: 16px;
-  max-width: 600px;
+  gap: 18px;
+  max-width: 580px;
   color: var(--text-muted);
-  font-size: 16px;
+  font-size: 17px;
   line-height: 1.7;
   text-wrap: pretty;
 }
 
 .about-actions {
-  margin-top: 28px;
+  margin-top: 32px;
 }
 
 .about-values {
   display: grid;
-  gap: 22px;
-  padding: clamp(22px, 3vw, 32px);
-  border-radius: var(--radius-xl);
+  gap: 8px;
+  padding-top: 6px;
 }
 
-.about-values-head {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.about-values-head h3 {
-  font-size: 22px;
+.about-values h3 {
+  font-size: 26px;
+  margin-bottom: 10px;
 }
 
 .about-values ul {
@@ -46,33 +40,32 @@
 
 .about-values li {
   display: flex;
-  gap: 16px;
-  padding: 16px 0;
+  gap: 18px;
+  padding: 18px 0;
   border-top: 1px solid var(--divider);
 }
 
 .about-values li:last-child {
-  padding-bottom: 0;
+  border-bottom: 1px solid var(--divider);
 }
 
 .about-value-index {
   flex-shrink: 0;
-  padding-top: 3px;
-  color: var(--link-accent);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.08em;
+  padding-top: 2px;
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-style: italic;
 }
 
 .about-values h4 {
-  font-size: 16px;
-  font-weight: 500;
+  font-size: 18px;
   margin-bottom: 4px;
 }
 
 .about-values p {
   color: var(--text-muted);
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.55;
 }
 

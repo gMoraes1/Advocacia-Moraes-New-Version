@@ -11,14 +11,14 @@ export default function App() {
   return (
     <>
       <Header />
-      <main className="page">
+      <main>
         <Hero />
         <About />
         <Services />
         <Faq />
         <Contact />
-        <Footer />
       </main>
+      <Footer />
       <WhatsAppButton />
     </>
   );

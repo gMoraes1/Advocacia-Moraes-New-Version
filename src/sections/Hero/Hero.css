@@ -1,150 +1,147 @@
 .hero {
-  position: relative;
-  overflow: hidden;
   padding-top: clamp(40px, 7vw, 88px);
-  padding-bottom: clamp(40px, 7vw, 88px);
-}
-
-/* Brilho suave em Flow Blue no canto, como a página de login do dash. */
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background: radial-gradient(ellipse 55% 60% at 100% 0, #0f5f4c14, transparent 70%);
-}
-
-:root[data-theme="dark"] .hero::before {
-  background: radial-gradient(ellipse 55% 60% at 100% 0, #eaf0ec14, transparent 70%);
 }
 
 .hero-grid {
-  position: relative;
-  z-index: 1;
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.9fr);
-  gap: clamp(28px, 5vw, 64px);
+  grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+  gap: clamp(32px, 6vw, 80px);
   align-items: center;
 }
 
 .hero-copy {
   display: grid;
-  gap: 22px;
+  gap: 24px;
   min-width: 0;
 }
 
 .hero-copy h1 {
-  font-size: clamp(36px, 5.2vw, 62px);
-  letter-spacing: -0.035em;
+  font-size: clamp(38px, 5.4vw, 64px);
+  font-weight: 500;
+  font-variation-settings: "opsz" 144;
+  letter-spacing: -0.02em;
   line-height: 1.05;
 }
 
 .hero-copy h1 em {
-  font-style: normal;
-  color: var(--link-accent);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent);
 }
 
 .hero-copy .lead {
-  max-width: 560px;
+  max-width: 540px;
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-top: 6px;
+  margin-top: 4px;
 }
 
-.hero-facts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 32px;
-  margin-top: 14px;
-  padding-top: 22px;
-  border-top: 1px solid var(--divider);
-}
-
-.hero-facts li {
-  display: grid;
-  gap: 2px;
-}
-
-.hero-facts strong {
-  font-size: 26px;
-  font-weight: 500;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
-  color: var(--text);
-}
-
-.hero-facts span {
-  color: var(--text-muted);
-  font-size: 13px;
-}
-
-.hero-card {
-  display: grid;
-  gap: 18px;
-  padding: clamp(22px, 3vw, 32px);
-  border-radius: var(--radius-xl);
-}
-
-.hero-card h2 {
-  font-size: 24px;
-}
-
-.hero-steps {
-  display: grid;
-  gap: 16px;
-}
-
-.hero-steps li {
-  display: flex;
-  align-items: flex-start;
-  gap: 14px;
-}
-
-.hero-step-number {
-  width: 40px;
-  height: 40px;
-  font-family: var(--font-mono);
-  font-size: 14px;
-  font-weight: 700;
-}
-
-.hero-steps h3 {
-  font-size: 16px;
-  font-weight: 500;
-  margin-bottom: 2px;
-}
-
-.hero-steps p {
-  color: var(--text-muted);
-  font-size: 14px;
-  line-height: 1.5;
-}
-
-.hero-card-note {
+.hero-note {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding-top: 16px;
-  border-top: 1px solid var(--divider);
   color: var(--text-muted);
-  font-size: 13.5px;
+  font-size: 14px;
 }
 
-.hero-card-note svg {
-  color: var(--link-accent);
+.hero-note svg {
+  color: var(--accent);
+}
+
+/* Retrato do advogado com legenda: nome, OAB e credenciais. */
+.hero-portrait {
+  display: grid;
+  gap: 18px;
+  margin: 0;
+  max-width: 440px;
+  justify-self: end;
+}
+
+.hero-portrait-frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--surface-muted);
+  box-shadow: var(--shadow-md);
+}
+
+.hero-portrait-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-portrait-placeholder {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+  height: 100%;
+  border: 1px dashed var(--border-strong);
+  border-radius: inherit;
+  color: var(--text-soft);
+  text-align: center;
+}
+
+.hero-portrait-placeholder svg {
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.hero-portrait-placeholder span {
+  font-family: var(--font-display);
+  font-size: 18px;
+  color: var(--text-muted);
+}
+
+.hero-portrait-placeholder small {
+  font-size: 12px;
+}
+
+.hero-portrait-caption {
+  display: grid;
+  gap: 4px;
+  padding-left: 16px;
+  border-left: 2px solid var(--accent);
+}
+
+.hero-portrait-caption strong {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  font-variation-settings: "opsz" 48;
+}
+
+.hero-portrait-caption > span {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.hero-portrait-caption ul {
+  display: grid;
+  gap: 2px;
+  margin-top: 8px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.hero-portrait-caption li::before {
+  content: "— ";
+  color: var(--text-soft);
 }
 
 @media (max-width: 960px) {
   .hero-grid {
     grid-template-columns: 1fr;
   }
-  .hero-card {
-    max-width: 560px;
+  .hero-portrait {
+    justify-self: start;
+    max-width: 380px;
   }
 }
 
@@ -152,10 +149,7 @@
   .hero-actions {
     flex-direction: column;
   }
-  .hero-facts {
-    gap: 14px 20px;
-  }
-  .hero-facts strong {
-    font-size: 22px;
+  .hero-portrait {
+    max-width: none;
   }
 }

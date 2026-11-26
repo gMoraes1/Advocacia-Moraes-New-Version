@@ -9,8 +9,8 @@ export default function Faq() {
   const [openId, setOpenId] = useState<string | null>(FAQ[0]?.id ?? null);
 
   return (
-    <section id="duvidas" className="panel faq" aria-labelledby="faq-title">
-      <div className="faq-grid">
+    <section id="duvidas" className="section section-alt faq" aria-labelledby="faq-title">
+      <div className="container faq-grid">
         <div className="faq-intro">
           <SectionHeading
             eyebrow="Dúvidas frequentes"

@@ -1,13 +1,13 @@
 import SectionHeading from "../../components/SectionHeading/SectionHeading";
 import ButtonLink from "../../components/Button/Button";
-import { ArrowRightIcon, ShieldCheckIcon } from "../../components/Icons/Icons";
+import { ArrowRightIcon } from "../../components/Icons/Icons";
 import { ABOUT, BRAND } from "../../content/site";
 import "./About.css";
 
 export default function About() {
   return (
-    <section id="sobre" className="panel about" aria-labelledby="about-title">
-      <div className="about-grid">
+    <section id="sobre" className="section section-alt about" aria-labelledby="about-title">
+      <div className="container about-grid">
         <div className="about-copy">
           <SectionHeading eyebrow="Sobre o escritório" title={ABOUT.title} />
           <div className="about-text">
@@ -22,16 +22,9 @@ export default function About() {
           </div>
         </div>
 
-        <aside className="about-values tile" aria-labelledby="values-title">
-          <div className="about-values-head">
-            <span className="disc" aria-hidden="true">
-              <ShieldCheckIcon size={22} />
-            </span>
-            <div>
-              <span className="eyebrow">Desde {BRAND.since}</span>
-              <h3 id="values-title">Nossos valores</h3>
-            </div>
-          </div>
+        <aside className="about-values" aria-labelledby="values-title">
+          <span className="eyebrow">Desde {BRAND.since}</span>
+          <h3 id="values-title">Nossos valores</h3>
           <ul>
             {ABOUT.values.map((value, index) => (
               <li key={value.label}>

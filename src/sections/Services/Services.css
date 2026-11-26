@@ -1,86 +1,58 @@
 .services-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
 }
 
-/* Mesmo cartão de funcionalidade da home do dash. */
 .service-card {
-  position: relative;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  gap: 14px;
   height: 100%;
-  padding: 22px;
-  border: 1px solid var(--edge);
+  padding: 28px;
+  border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  background: var(--tile-surface);
-  box-shadow: var(--raised-shadow);
+  background: var(--surface);
   color: var(--text);
-  text-align: left;
-  transition:
-    transform 0.2s ease,
-    background 0.2s ease,
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
-}
-
-.service-card-top {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  width: 100%;
-  padding-bottom: 32px;
-}
-
-.service-card-arrow {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border: 1px solid var(--edge);
-  border-radius: 50%;
-  background: var(--raised-surface);
-  box-shadow: var(--raised-shadow);
-  color: var(--text-muted);
-  transition: color 0.2s, background 0.2s, border-color 0.2s;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .service-card:hover {
   color: var(--text);
-  transform: translateY(-2px);
-  background: var(--hover-surface);
-  border-color: var(--hover-edge);
-  box-shadow: var(--hover-shadow);
-}
-
-.service-card:hover .service-card-arrow {
-  color: var(--accent-text);
-  background: var(--flow-gradient);
-  border-color: var(--accent-edge);
+  border-color: var(--accent);
+  box-shadow: var(--shadow-sm);
 }
 
 .service-card h3 {
-  margin-bottom: 8px;
-  font-size: 19px;
+  font-size: 22px;
+  margin-top: 6px;
 }
 
 .service-card p {
   color: var(--text-muted);
-  font-size: 14px;
-  line-height: 1.55;
+  font-size: 15px;
+  line-height: 1.6;
   text-wrap: pretty;
+}
+
+.service-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 8px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 500;
 }
 
 @media (max-width: 640px) {
   .services-grid {
     grid-template-columns: 1fr;
-    gap: 12px;
+    gap: 14px;
   }
   .service-card {
-    padding: 18px;
-  }
-  .service-card-top {
-    padding-bottom: 22px;
+    padding: 22px;
   }
 }

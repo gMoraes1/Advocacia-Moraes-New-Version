@@ -1,17 +1,20 @@
+import { useState } from "react";
 import ButtonLink from "../../components/Button/Button";
-import { ArrowRightIcon, CheckIcon, MessageIcon } from "../../components/Icons/Icons";
-import { BRAND, HERO, whatsappLink } from "../../content/site";
+import { ArrowRightIcon, CheckIcon, MessageIcon, ScaleIcon } from "../../components/Icons/Icons";
+import { BRAND, HERO, LAWYER, whatsappLink } from "../../content/site";
 import "./Hero.css";
 
 export default function Hero() {
+  const [photoMissing, setPhotoMissing] = useState(false);
+  const words = HERO.title.split(" ");
+
   return (
-    <section id="inicio" className="panel hero" aria-labelledby="hero-title">
-      <div className="hero-grid">
+    <section id="inicio" className="section hero" aria-labelledby="hero-title">
+      <div className="container hero-grid">
         <div className="hero-copy">
           <span className="eyebrow">{BRAND.tagline}</span>
           <h1 id="hero-title">
-            {HERO.title.split(" ").slice(0, -1).join(" ")}{" "}
-            <em>{HERO.title.split(" ").slice(-1)}</em>
+            {words.slice(0, -1).join(" ")} <em>{words.slice(-1)}</em>
           </h1>
           <p className="lead">{HERO.description}</p>
 
@@ -20,41 +23,46 @@ export default function Hero() {
               Agendar uma conversa
             </ButtonLink>
             <ButtonLink href="#areas" variant="secondary" icon={<ArrowRightIcon size={18} />}>
-              Ver áreas de atuação
+              Áreas de atuação
             </ButtonLink>
           </div>
 
-          <ul className="hero-facts" aria-label="Números do escritório">
-            {HERO.facts.map((fact) => (
-              <li key={fact.label}>
-                <strong>{fact.value}</strong>
-                <span>{fact.label}</span>
-              </li>
-            ))}
-          </ul>
+          <p className="hero-note">
+            <CheckIcon size={16} />
+            {HERO.note}
+          </p>
         </div>
 
-        <aside className="hero-card tile" aria-labelledby="hero-card-title">
-          <span className="eyebrow">Como funciona</span>
-          <h2 id="hero-card-title">Do primeiro contato à estratégia</h2>
-          <ol className="hero-steps">
-            {HERO.steps.map((step, index) => (
-              <li key={step.title}>
-                <span className="disc hero-step-number" aria-hidden="true">
-                  {index + 1}
-                </span>
-                <div>
-                  <h3>{step.title}</h3>
-                  <p>{step.text}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-          <p className="hero-card-note">
-            <CheckIcon size={16} />
-            Sem compromisso na primeira conversa.
-          </p>
-        </aside>
+        <figure className="hero-portrait">
+          <div className="hero-portrait-frame">
+            {photoMissing ? (
+              <div className="hero-portrait-placeholder" role="img" aria-label="Espaço para a foto do advogado">
+                <ScaleIcon size={40} strokeWidth={1.2} />
+                <span>Foto do advogado</span>
+                <small>public/retrato.jpg</small>
+              </div>
+            ) : (
+              <img
+                src={LAWYER.photo}
+                alt={`${LAWYER.name}, ${LAWYER.role}`}
+                width={520}
+                height={640}
+                onError={() => setPhotoMissing(true)}
+              />
+            )}
+          </div>
+          <figcaption className="hero-portrait-caption">
+            <strong>{LAWYER.name}</strong>
+            <span>
+              {LAWYER.role} · {LAWYER.oab}
+            </span>
+            <ul>
+              {LAWYER.credentials.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </figcaption>
+        </figure>
       </div>
     </section>
   );

@@ -1,7 +1,7 @@
 import type { ComponentType } from "react";
 import SectionHeading from "../../components/SectionHeading/SectionHeading";
 import {
-  ArrowUpRightIcon,
+  ArrowRightIcon,
   BriefcaseIcon,
   BuildingIcon,
   CartIcon,
@@ -12,7 +12,7 @@ import {
 import { SERVICES, whatsappLink, type ServiceIcon } from "../../content/site";
 import "./Services.css";
 
-const ICONS: Record<ServiceIcon, ComponentType<{ size?: number }>> = {
+const ICONS: Record<ServiceIcon, ComponentType<{ size?: number; strokeWidth?: number }>> = {
   scale: ScaleIcon,
   briefcase: BriefcaseIcon,
   building: BuildingIcon,
@@ -23,40 +23,41 @@ const ICONS: Record<ServiceIcon, ComponentType<{ size?: number }>> = {
 
 export default function Services() {
   return (
-    <section id="areas" className="panel services" aria-labelledby="services-title">
-      <SectionHeading
-        eyebrow="Áreas de atuação"
-        title="Assistência jurídica especializada em cada área do Direito."
-        lead="Cada caso recebe a atenção de quem conhece a área. Toque em uma área para falar sobre ela diretamente pelo WhatsApp."
-      />
+    <section id="areas" className="section services" aria-labelledby="services-title">
+      <div className="container">
+        <SectionHeading
+          eyebrow="Áreas de atuação"
+          title="Assistência jurídica especializada em cada área do Direito."
+          lead="Cada caso recebe a atenção de quem conhece a área. Escolha uma delas para falar sobre o seu caso pelo WhatsApp."
+        />
 
-      <ul className="services-grid">
-        {SERVICES.map((service) => {
-          const Icon = ICONS[service.icon];
-          return (
-            <li key={service.id}>
-              <a
-                className="service-card"
-                href={whatsappLink(`Olá! Gostaria de falar sobre ${service.title}.`)}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${service.title}: falar pelo WhatsApp`}
-              >
-                <div className="service-card-top">
-                  <span className="disc" aria-hidden="true">
-                    <Icon size={22} />
+        <ul className="services-grid">
+          {SERVICES.map((service) => {
+            const Icon = ICONS[service.icon];
+            return (
+              <li key={service.id}>
+                <a
+                  className="service-card"
+                  href={whatsappLink(`Olá! Gostaria de falar sobre ${service.title}.`)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${service.title}: falar pelo WhatsApp`}
+                >
+                  <span className="icon-accent" aria-hidden="true">
+                    <Icon size={20} strokeWidth={1.6} />
                   </span>
-                  <span className="service-card-arrow" aria-hidden="true">
-                    <ArrowUpRightIcon size={18} />
+                  <h3>{service.title}</h3>
+                  <p>{service.description}</p>
+                  <span className="service-card-link">
+                    Falar sobre esta área
+                    <ArrowRightIcon size={16} />
                   </span>
-                </div>
-                <h3>{service.title}</h3>
-                <p>{service.description}</p>
-              </a>
-            </li>
-          );
-        })}
-      </ul>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
     </section>
   );
 }

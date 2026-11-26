@@ -13,8 +13,8 @@ import "./Contact.css";
 
 export default function Contact() {
   return (
-    <section id="contato" className="panel contact" aria-labelledby="contact-title">
-      <div className="contact-grid">
+    <section id="contato" className="section contact" aria-labelledby="contact-title">
+      <div className="container contact-grid">
         <div className="contact-info">
           <SectionHeading
             eyebrow="Contato"
@@ -24,7 +24,7 @@ export default function Contact() {
 
           <ul className="contact-list">
             <li>
-              <span className="disc-soft" aria-hidden="true">
+              <span className="icon-accent" aria-hidden="true">
                 <PhoneIcon size={20} />
               </span>
               <div>
@@ -33,7 +33,7 @@ export default function Contact() {
               </div>
             </li>
             <li>
-              <span className="disc-soft" aria-hidden="true">
+              <span className="icon-accent" aria-hidden="true">
                 <MailIcon size={20} />
               </span>
               <div>
@@ -42,7 +42,7 @@ export default function Contact() {
               </div>
             </li>
             <li>
-              <span className="disc-soft" aria-hidden="true">
+              <span className="icon-accent" aria-hidden="true">
                 <MapPinIcon size={20} />
               </span>
               <div>
@@ -55,7 +55,7 @@ export default function Contact() {
               </div>
             </li>
             <li>
-              <span className="disc-soft" aria-hidden="true">
+              <span className="icon-accent" aria-hidden="true">
                 <ClockIcon size={20} />
               </span>
               <div>
@@ -67,8 +67,8 @@ export default function Contact() {
         </div>
 
         <aside className="contact-card tile">
-          <span className="disc" aria-hidden="true">
-            <MessageIcon size={24} />
+          <span className="icon-accent contact-card-icon" aria-hidden="true">
+            <MessageIcon size={22} />
           </span>
           <h3>Atendimento rápido pelo WhatsApp</h3>
           <p>

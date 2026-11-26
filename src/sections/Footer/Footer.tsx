@@ -7,7 +7,7 @@ export default function Footer() {
 
   return (
     <footer className="footer" aria-label="Rodapé">
-      <div className="footer-grid">
+      <div className="container footer-grid">
         <div className="footer-brand">
           <span className="eyebrow">{BRAND.tagline}</span>
           <strong>{BRAND.name}</strong>
@@ -69,7 +69,7 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="footer-bottom">
+      <div className="container footer-bottom">
         <p>
           © {new Date().getFullYear()} {BRAND.name}. Todos os direitos reservados.
         </p>
