@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { BRAND, NAV_LINKS, whatsappLink } from "../../content/site";
 import { useActiveSection } from "../../hooks/useActiveSection";
 import { CloseIcon, MenuIcon, MessageIcon } from "../Icons/Icons";
-import ThemeToggle from "../ThemeToggle/ThemeToggle";
 import ButtonLink from "../Button/Button";
 import "./Header.css";
 
@@ -32,10 +31,10 @@ export default function Header() {
 
   return (
     <header className="site-header">
-      <div className="site-header-bar">
+      <div className="container site-header-bar">
         <a href="#inicio" className="site-brand" onClick={() => setOpen(false)}>
-          <span className="eyebrow">{BRAND.tagline}</span>
           <strong>{BRAND.name}</strong>
+          <span>{BRAND.tagline}</span>
         </a>
 
         <nav className="site-nav" aria-label="Seções do site">
@@ -55,7 +54,6 @@ export default function Header() {
           <ButtonLink href={whatsappLink()} icon={<MessageIcon size={18} />} className="site-header-cta">
             Falar no WhatsApp
           </ButtonLink>
-          <ThemeToggle />
           <button
             type="button"
             className="site-menu-button"
@@ -64,25 +62,27 @@ export default function Header() {
             aria-label={open ? "Fechar menu" : "Abrir menu"}
             onClick={() => setOpen((value) => !value)}
           >
-            {open ? <CloseIcon size={20} /> : <MenuIcon size={20} />}
+            {open ? <CloseIcon size={22} /> : <MenuIcon size={22} />}
           </button>
         </div>
       </div>
 
       <div id="site-menu" className={`site-menu ${open ? "is-open" : ""}`.trim()} hidden={!open}>
-        {NAV_LINKS.map((link) => (
-          <a
-            key={link.id}
-            href={`#${link.id}`}
-            className={`site-menu-link ${active === link.id ? "is-active" : ""}`.trim()}
-            onClick={() => setOpen(false)}
-          >
-            {link.label}
-          </a>
-        ))}
-        <ButtonLink href={whatsappLink()} icon={<MessageIcon size={18} />} className="site-menu-cta">
-          Falar no WhatsApp
-        </ButtonLink>
+        <div className="container site-menu-inner">
+          {NAV_LINKS.map((link) => (
+            <a
+              key={link.id}
+              href={`#${link.id}`}
+              className={`site-menu-link ${active === link.id ? "is-active" : ""}`.trim()}
+              onClick={() => setOpen(false)}
+            >
+              {link.label}
+            </a>
+          ))}
+          <ButtonLink href={whatsappLink()} icon={<MessageIcon size={18} />} className="site-menu-cta">
+            Falar no WhatsApp
+          </ButtonLink>
+        </div>
       </div>
     </header>
   );

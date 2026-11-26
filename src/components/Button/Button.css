@@ -6,17 +6,13 @@
   min-height: 48px;
   padding: 0 22px;
   border: 1px solid transparent;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-md);
   font-size: 15px;
   font-weight: 500;
   line-height: 1;
   white-space: nowrap;
   cursor: pointer;
-  transition: background 0.2s, box-shadow 0.2s, transform 0.2s, border-color 0.2s, color 0.2s;
-}
-
-.btn:active {
-  transform: translateY(1px);
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
 }
 
 .btn-icon {
@@ -25,32 +21,27 @@
 }
 
 .btn-primary {
-  border-color: var(--accent-edge);
-  background: var(--flow-gradient);
-  box-shadow: var(--flow-shadow);
+  border-color: var(--accent);
+  background: var(--accent);
   color: var(--accent-text);
 }
 
 .btn-primary:hover {
-  background: var(--flow-gradient-hover);
-  box-shadow: var(--flow-shadow-hover);
+  border-color: var(--accent-hover);
+  background: var(--accent-hover);
   color: var(--accent-text);
-  transform: translateY(-1px);
 }
 
 .btn-secondary {
-  border-color: var(--edge);
-  background: var(--raised-surface);
-  box-shadow: var(--raised-shadow);
+  border-color: var(--border-strong);
+  background: transparent;
   color: var(--text);
 }
 
 .btn-secondary:hover {
-  background: var(--hover-surface);
-  border-color: var(--hover-edge);
-  box-shadow: var(--hover-shadow);
-  color: var(--text);
-  transform: translateY(-1px);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
 }
 
 @media (max-width: 480px) {

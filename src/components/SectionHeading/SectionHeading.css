@@ -1,12 +1,12 @@
 .section-heading {
   display: grid;
-  gap: 12px;
-  max-width: 680px;
-  margin-bottom: clamp(28px, 4vw, 44px);
+  gap: 14px;
+  max-width: 640px;
+  margin-bottom: clamp(28px, 4vw, 48px);
 }
 
 .section-heading h2 {
-  font-size: clamp(28px, 3.6vw, 40px);
+  font-size: clamp(30px, 3.6vw, 42px);
 }
 
 .section-heading-center {

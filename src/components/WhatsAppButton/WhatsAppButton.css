@@ -5,28 +5,25 @@
   z-index: 40;
   display: grid;
   place-items: center;
-  width: 56px;
-  height: 56px;
-  border: 1px solid var(--accent-edge);
+  width: 54px;
+  height: 54px;
   border-radius: 50%;
-  background: var(--flow-gradient);
-  box-shadow: var(--flow-shadow), 0 12px 30px #0f5f4c33;
+  background: var(--accent);
+  box-shadow: var(--shadow-md);
   color: var(--accent-text);
-  transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+  transition: background 0.2s;
 }
 
 .whatsapp-fab:hover {
-  background: var(--flow-gradient-hover);
-  box-shadow: var(--flow-shadow-hover);
+  background: var(--accent-hover);
   color: var(--accent-text);
-  transform: translateY(-2px);
 }
 
 @media (max-width: 640px) {
   .whatsapp-fab {
     right: 14px;
     bottom: 14px;
-    width: 52px;
-    height: 52px;
+    width: 50px;
+    height: 50px;
   }
 }
