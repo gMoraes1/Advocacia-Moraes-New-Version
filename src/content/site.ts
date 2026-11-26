@@ -4,9 +4,24 @@
 export const BRAND = {
   name: "Advocacia Moraes",
   shortName: "Moraes",
-  tagline: "Advocacia · São Paulo",
+  tagline: "Advocacia e consultoria jurídica",
   since: 2017,
   developer: "Gustavo Moraes",
+};
+
+// Dados do advogado. Nome e OAB são placeholders: troque antes de publicar.
+// A foto é lida de public/retrato.jpg; enquanto o arquivo não existir, o
+// site mostra um espaço reservado no lugar.
+export const LAWYER = {
+  name: "Nome do Advogado",
+  role: "Advogado",
+  oab: "OAB/SP 000.000",
+  photo: "/retrato.jpg",
+  credentials: [
+    "Formação em Direito",
+    `Atuação desde ${2017}`,
+    "Atendimento presencial em São Paulo e remoto em todo o Brasil",
+  ],
 };
 
 export const CONTACT = {
@@ -44,16 +59,7 @@ export const HERO = {
   title: "Assessoria jurídica com clareza em cada etapa.",
   description:
     "Atendimento especializado para pessoas e empresas, com transparência, comunicação direta e compromisso com os interesses de quem confia no escritório.",
-  facts: [
-    { value: `${new Date().getFullYear() - BRAND.since}+`, label: "anos de atuação" },
-    { value: "6", label: "áreas do Direito" },
-    { value: "Brasil", label: "atendimento remoto em todo o país" },
-  ],
-  steps: [
-    { title: "Conte o seu caso", text: "Fale pelo WhatsApp ou e-mail e descreva a situação." },
-    { title: "Análise inicial", text: "Avaliamos documentos e prazos e indicamos caminhos possíveis." },
-    { title: "Estratégia definida", text: "Você recebe um plano claro, com custos e próximos passos." },
-  ],
+  note: `Escritório fundado em ${BRAND.since}. Primeira conversa sem compromisso.`,
 };
 
 export type ServiceIcon =
