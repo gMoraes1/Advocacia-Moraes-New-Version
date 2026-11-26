@@ -1,0 +1,301 @@
+/* Linguagem visual inspirada no dash da TOOQ (superfícies com relevo suave,
+   eyebrows em mono), com paleta própria em verde-petróleo e pedra quente. */
+
+@font-face {
+  font-family: "Geist";
+  src: url("./assets/fonts/Geist-VariableFont_wght.ttf") format("truetype-variations");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Space Mono";
+  src: url("./assets/fonts/SpaceMono-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Space Mono";
+  src: url("./assets/fonts/SpaceMono-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+
+  /* Paleta própria do site: inspirada na linguagem da TOOQ, mas com
+     verde-petróleo no lugar do azul e pedra quente no lugar do cinza frio. */
+  --stone-white: #f4f2ed;
+  --deep-teal: #0f5f4c;
+  --night-green: #081c18;
+  --ink-black: #04110e;
+
+  /* Fontes */
+  --font-display: "Geist", system-ui, sans-serif;
+  --font-body: "Geist", system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+
+  /* Página */
+  --page-bg: #e7e5e0;
+  --page-bg-fade: #e7e5e000;
+
+  /* Backgrounds */
+  --bg: #efede8;
+  --bg-elev: #f8f7f4;
+  --bg-hover: #e4f0eb;
+
+  /* Bordas */
+  --border: #e0ddd6;
+  --border-strong: #cdc9c0;
+  --border-focus: #2a7a66;
+
+  /* Accent (verde-petróleo) */
+  --accent: #0f5f4c;
+  --accent-hover: #0b4d3d;
+  --accent-soft: #0f5f4c14;
+  --accent-text: #ffffff;
+  --accent-edge: #2a7a66;
+  --link-accent: #0f5f4c;
+
+  /* Texto */
+  --text: #1f2321;
+  --text-muted: #5e635f;
+  --text-soft: #8b908b;
+
+  /* Superfícies em relevo */
+  --edge: #ffffff;
+  --divider: #e6e3dc;
+  --soft-surface: linear-gradient(145deg, #fcfbf9, #f2f0eb);
+  --soft-shadow: 5px 7px 16px #7d796f16, -3px -3px 10px #ffffff85, inset 0 1px 1px #fff;
+  --raised-surface: linear-gradient(145deg, #fff, #f6f4f0);
+  --raised-shadow: 3px 5px 9px #807b7124, -2px -2px 7px #ffffffc9, inset 0 1px 2px #fff;
+  --tile-surface: linear-gradient(145deg, #fff, #f7f5f1);
+  --active-surface: linear-gradient(145deg, #fff, #dff0e9);
+  --active-edge: #b5d8ca;
+  --hover-surface: linear-gradient(145deg, #fff, #e2f0ea);
+  --hover-edge: #bad8cc;
+  --hover-shadow: inset 0 1px 2px #fff, 2px 4px 10px #7a978b33;
+  --pressed-shadow: inset 1px 2px 5px #8ba89c24, 2px 4px 8px #7d8a8424;
+  --popover-surface: linear-gradient(145deg, #fcfbf9, #f3f1ec);
+  --popover-shadow: 12px 20px 48px #2c3f3830, 0 2px 6px #2c3f3812, inset 0 1px 1px #fff;
+  --flow-gradient: linear-gradient(180deg, #1e7a63, #0f5f4c);
+  --flow-gradient-hover: linear-gradient(180deg, #176e58, #0b4d3d);
+  --flow-shadow: inset 0 1px 1px #ffffff59, 0 6px 14px #0f5f4c38;
+  --flow-shadow-hover: inset 0 1px 1px #ffffff59, 0 8px 18px #0f5f4c4d;
+  --disc-edge: #b9dccf;
+
+  /* Painel escuro (rodapé) */
+  --ink-surface: linear-gradient(145deg, #0f2d26, #081c18);
+  --ink-edge: #1e433a;
+  --ink-text: #eef3f0;
+  --ink-text-muted: #eef3f0a3;
+  --ink-divider: #eef3f01f;
+  --ink-accent: #8fcdb8;
+
+  /* Sombras */
+  --shadow-md: 8px 14px 32px #2c3f3822, inset 0 1px 1px #fff;
+
+  /* Radius */
+  --radius-sm: 9px;
+  --radius-md: 13px;
+  --radius-lg: 18px;
+  --radius-xl: 26px;
+  --radius-full: 999px;
+
+  /* Layout */
+  --gutter: 18px;
+  --container: 1160px;
+  --header-offset: 108px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--page-bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+/* O fundo fica numa camada fixa: evita a faixa que o background-attachment
+   fixed causa no Chrome quando há backdrop-filter. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(135deg, #ebe9e4, #e2e0da);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+a {
+  color: var(--link-accent);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--accent-hover);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+button {
+  font-family: inherit;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+:is(a, button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: #0f5f4c26;
+  color: var(--ink-black);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #c9c5bc transparent;
+}
+
+/* ===== Blocos compartilhados ===== */
+
+.page {
+  width: 100%;
+  max-width: calc(var(--container) + var(--gutter) * 2);
+  margin: 0 auto;
+  padding: 0 var(--gutter) var(--gutter);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gutter);
+}
+
+/* Cada seção é uma superfície em relevo, como os painéis do dash. */
+.panel {
+  padding: clamp(28px, 5vw, 64px) clamp(20px, 4vw, 56px);
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-xl);
+  background: var(--soft-surface);
+  box-shadow: var(--soft-shadow);
+  scroll-margin-top: var(--header-offset);
+}
+
+.tile {
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-lg);
+  background: var(--tile-surface);
+  box-shadow: var(--raised-shadow);
+}
+
+.eyebrow {
+  display: inline-block;
+  color: var(--link-accent);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.lead {
+  color: var(--text-muted);
+  font-size: clamp(16px, 1.6vw, 18px);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.disc {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--disc-edge);
+  border-radius: 50%;
+  background: var(--flow-gradient);
+  color: #fff;
+  box-shadow: inset 0 1px 2px #ffffff66, 0 6px 14px #0f5f4c38;
+}
+
+.disc-soft {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--edge);
+  border-radius: 50%;
+  background: var(--raised-surface);
+  box-shadow: var(--raised-shadow);
+  color: var(--link-accent);
+}
+
+@media (max-width: 640px) {
+  :root {
+    --gutter: 12px;
+    --header-offset: 92px;
+  }
+  .panel {
+    border-radius: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
