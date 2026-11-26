@@ -1,0 +1,191 @@
+/* Header flutuante no formato do painel de topo do dash: cápsula em relevo
+   que acompanha a rolagem, com um degradê por trás para o conteúdo não
+   aparecer na faixa entre a borda da tela e a cápsula. */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  width: 100%;
+  max-width: calc(var(--container) + var(--gutter) * 2);
+  margin: 0 auto;
+  padding: var(--gutter) var(--gutter) 10px;
+  background: linear-gradient(var(--page-bg) 70%, var(--page-bg-fade));
+}
+
+.site-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  min-height: 72px;
+  padding: 10px 12px 10px 22px;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-xl);
+  background: var(--soft-surface);
+  box-shadow: var(--soft-shadow);
+}
+
+.site-brand {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+  color: var(--text);
+}
+
+.site-brand:hover {
+  color: var(--text);
+}
+
+.site-brand strong {
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.site-nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-full);
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 500;
+  transition: background 0.2s, border-color 0.2s, box-shadow 0.2s, color 0.2s;
+}
+
+.site-nav-link:hover {
+  color: var(--text);
+  background: var(--hover-surface);
+  border-color: var(--hover-edge);
+  box-shadow: var(--hover-shadow);
+}
+
+.site-nav-link.is-active {
+  color: var(--link-accent);
+  background: var(--active-surface);
+  border-color: var(--active-edge);
+  box-shadow: var(--pressed-shadow);
+}
+
+.site-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.site-header-cta {
+  min-height: 44px;
+  padding: 0 18px;
+  font-size: 14px;
+}
+
+.site-menu-button {
+  display: none;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 1px solid var(--edge);
+  border-radius: 50%;
+  background: var(--raised-surface);
+  box-shadow: var(--raised-shadow);
+  color: var(--text);
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.site-menu-button[aria-expanded="true"] {
+  background: var(--active-surface);
+  border-color: var(--active-edge);
+  box-shadow: var(--pressed-shadow);
+}
+
+/* Menu mobile: popover em relevo logo abaixo da cápsula. */
+.site-menu {
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 12px;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-lg);
+  background: var(--popover-surface);
+  box-shadow: var(--popover-shadow);
+}
+
+.site-menu-link {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.site-menu-link:hover {
+  background: var(--hover-surface);
+  border-color: var(--hover-edge);
+  color: var(--text);
+}
+
+.site-menu-link.is-active {
+  color: var(--link-accent);
+  background: var(--active-surface);
+  border-color: var(--active-edge);
+}
+
+.site-menu-cta {
+  margin-top: 6px;
+  width: 100%;
+}
+
+@media (max-width: 1100px) {
+  .site-header-cta {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .site-nav {
+    display: none;
+  }
+  .site-menu-button {
+    display: grid;
+  }
+  .site-menu.is-open {
+    display: flex;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-header-bar {
+    min-height: 64px;
+    padding: 8px 10px 8px 16px;
+    border-radius: 20px;
+  }
+  .site-brand strong {
+    font-size: 17px;
+  }
+  .site-brand .eyebrow {
+    font-size: 10px;
+  }
+  .site-menu-button {
+    width: 42px;
+    height: 42px;
+  }
+}
